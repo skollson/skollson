@@ -1,1 +1,691 @@
+/* =========================================
+   FUENTES LOCALES
+   ========================================= */
 
+@font-face {
+  font-family: "Lato";
+  src: url("../fonts/Lato-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../fonts/Lato-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Courier Prime Code";
+  src: url("../fonts/Courier Prime Code.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* =========================================
+   VARIABLES DE COLOR
+   ========================================= */
+
+:root {
+
+  /* Fondo general */
+  --color-fondo: #dfe4e8;
+
+  /* Contenedor principal */
+  --color-superficie: #f4f6f8;
+
+  /* Texto general */
+  --color-texto: #1f2933;
+
+  /* Contenedores grandes */
+  --color-seccion: rgba(27, 81, 134, 0.08);
+  --color-seccion-texto: #1f2933;
+
+  /* Azul de acento */
+  --color-acento: #1b5186;
+  --color-acento-hover: #153f68;
+
+  /* Botones pequeños */
+  --color-boton: #ffffff;
+  --color-boton-texto: #1f2933;
+
+  /* Sin borde visible en modo claro */
+  --color-boton-borde: transparent;
+
+  /* Footer */
+  --color-footer: #64748b;
+
+  /* Sombras */
+  --sombra: rgba(15, 23, 42, 0.15);
+}
+
+
+/* =========================================
+   TEMA OSCURO
+   ========================================= */
+
+[data-theme="dark"] {
+
+  /* Fondo general */
+  --color-fondo: #1d232a;
+
+  /* Contenedor principal */
+  --color-superficie: #232a33;
+
+  /* Texto general */
+  --color-texto: #e8edf2;
+
+  /* Contenedores grandes */
+  --color-seccion: rgba(27, 81, 134, 0.20);
+  --color-seccion-texto: #e8edf2;
+
+  /* Azul de acento */
+  --color-acento: #6ea5d8;
+  --color-acento-hover: #8bb9e3;
+
+  /* Botones pequeños */
+  --color-boton: #ffffff;
+  --color-boton-texto: #1f2933;
+
+  /* Borde oscuro */
+  --color-boton-borde: #3a3a3a;
+
+  /* Footer */
+  --color-footer: #aab7c4;
+
+  /* Sombras */
+  --sombra: rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================================
+   CUERPO
+   ========================================= */
+
+body {
+
+  margin: 0;
+  padding: 40px 0;
+
+  font-family: "Lato", Arial, Helvetica, sans-serif;
+  font-size: 16px !important;
+
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+
+  display: flex;
+  justify-content: center;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+
+/* =========================================
+   CAJA PRINCIPAL
+   ========================================= */
+
+.caja-cv {
+
+  position: relative;
+
+  width: 75%;
+  max-width: 700px;
+  padding: 40px;
+
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+
+  border: none;
+  border-radius: 20px;
+
+  box-shadow: 0 8px 30px var(--sombra);
+
+  text-align: center;
+  font-size: 16px !important;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+/* =========================================
+   TÍTULOS
+   ========================================= */
+
+h1 {
+
+  margin: 0 0 10px;
+
+  font-family: "Lato", Arial, Helvetica, sans-serif;
+  font-size: 32px !important;
+  font-weight: 700;
+
+  letter-spacing: -0.5px;
+}
+
+
+h2 {
+
+  margin: 0 0 10px;
+
+  font-family: "Lato", Arial, Helvetica, sans-serif;
+  font-size: 24px !important;
+  font-weight: 700;
+}
+
+
+h3 {
+
+  margin: 0 0 8px;
+
+  font-family: "Lato", Arial, Helvetica, sans-serif;
+  font-size: 18px !important;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   TÍTULO PRINCIPAL
+   ========================================= */
+
+/*
+   El nombre del portfolio utiliza
+   Courier Prime Code para darle
+   personalidad propia.
+*/
+
+#inicio h1 {
+
+  font-family: "Courier Prime Code", "Courier New", monospace;
+  font-size: 46px !important;
+  font-weight: 400;
+  letter-spacing: 1px;
+
+  color: var(--color-texto);
+
+  margin: 0 0 10px;
+}
+
+
+/* =========================================
+   PÁRRAFOS
+   ========================================= */
+
+p {
+
+  margin-bottom: 10px;
+
+  font-family: "Lato", Arial, Helvetica, sans-serif;
+  font-size: 16px !important;
+  font-weight: 400;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   SECCIONES GRANDES
+   ========================================= */
+
+section {
+
+  margin: 20px 0;
+  padding: 20px;
+
+  border-radius: 20px;
+
+  text-align: center;
+
+  border: none;
+}
+
+
+/*
+   Contenedores grandes:
+
+   - Currículum
+   - Proyectos
+   - Contacto
+*/
+
+#curriculum,
+#proyectos,
+#contacto {
+
+  background-color: var(--color-seccion);
+  color: var(--color-seccion-texto);
+
+  border: none;
+
+  box-shadow: 0 4px 15px var(--sombra);
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+/* =========================================
+   TEXTO DE LAS SECCIONES GRANDES
+   ========================================= */
+
+#curriculum h2,
+#curriculum h3,
+#curriculum p,
+
+#proyectos h2,
+#proyectos h3,
+#proyectos p,
+
+#contacto h2,
+#contacto h3,
+#contacto p {
+
+  color: var(--color-seccion-texto);
+}
+
+
+/* =========================================
+   IMÁGENES
+   ========================================= */
+
+img.avatar {
+
+  display: none;
+}
+
+
+/* =========================================
+   IMAGEN PRINCIPAL
+   ========================================= */
+
+#inicio img {
+
+  width: 180px;
+  height: 180px;
+
+  object-fit: cover;
+  object-position: center;
+
+  display: block;
+
+  margin: 0 auto 20px auto;
+
+  border-radius: 50%;
+}
+
+
+/* =========================================
+   BOTONES / ENLACES PEQUEÑOS
+   ========================================= */
+
+.boton,
+.boton-contacto {
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   BOTONES DE PROYECTOS
+   ========================================= */
+
+.boton {
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 10px 16px;
+  margin: 5px;
+
+  /*
+     Siempre claros, incluso en modo oscuro.
+  */
+
+  background-color: var(--color-boton);
+
+  color: var(--color-boton-texto);
+
+  text-decoration: none;
+
+  border: 1px solid var(--color-boton-borde);
+
+  border-radius: 8px;
+
+  font-family: "Lato", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 16px !important;
+
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* Iconos */
+
+.boton img.icon {
+
+  width: 22px;
+  height: 22px;
+
+  object-fit: contain;
+
+  margin: 0;
+}
+
+
+/* Hover */
+
+.boton:hover {
+
+  transform: translateY(-2px);
+
+  background-color: var(--color-acento);
+
+  color: #ffffff;
+
+  border-color: var(--color-acento);
+
+  box-shadow:
+    0 5px 12px rgba(27, 81, 134, 0.20);
+}
+
+
+/* =========================================
+   BOTONES DE CONTACTO
+   ========================================= */
+
+.boton-contacto {
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  margin: 5px;
+
+  background-color: var(--color-boton);
+
+  color: var(--color-boton-texto);
+
+  text-decoration: none;
+
+  border: 1px solid var(--color-boton-borde);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.boton-contacto img.icon {
+
+  width: 24px;
+  height: 24px;
+
+  margin: 0;
+
+  object-fit: contain;
+}
+
+
+/* Hover */
+
+.boton-contacto:hover {
+
+  transform: translateY(-2px) scale(1.05);
+
+  background-color: var(--color-acento);
+
+  border-color: var(--color-acento);
+
+  box-shadow:
+    0 5px 12px rgba(27, 81, 134, 0.20);
+}
+
+
+/* =========================================
+   BOTÓN CAMBIO DE TEMA
+   ========================================= */
+
+.boton-tema {
+
+  position: absolute;
+
+  top: 20px;
+  right: 20px;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 6px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background-color: #ffffff;
+
+  color: #1f2933;
+
+  border: 1px solid var(--color-boton-borde);
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+.boton-tema:hover {
+
+  transform: scale(1.08);
+
+  background-color: var(--color-acento);
+
+  border-color: var(--color-acento);
+}
+
+
+.boton-tema img {
+
+  width: 24px;
+  height: 24px;
+
+  display: block;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer {
+
+  margin-top: 24px;
+
+  text-align: center;
+}
+
+
+.logo {
+
+  max-width: 65px;
+  height: auto;
+
+  transition: transform 0.3s ease;
+}
+
+
+.logo:hover {
+
+  transform: scale(1.1);
+}
+
+
+footer p {
+
+  margin-bottom: 5px;
+
+  font-size: 14px !important;
+  color: var(--color-footer);
+}
+
+
+/* =========================================
+   MASCOTA
+   ========================================= */
+
+img.mascota {
+
+  width: 80px;
+  max-width: 20%;
+
+  display: block;
+
+  margin: 12px auto 0;
+
+  opacity: 0.95;
+
+  border-radius: 50%;
+
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+
+img.mascota:hover {
+
+  transform: scale(1.08);
+
+  opacity: 1;
+}
+
+
+/* =========================================
+   SECCIÓN INICIO
+   ========================================= */
+
+#inicio h2.subtitulo,
+#inicio p {
+
+  color: var(--color-texto);
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  body {
+
+    padding: 20px 0;
+  }
+
+
+  .caja-cv {
+
+    width: 90%;
+    padding: 20px;
+  }
+
+
+  section {
+
+    padding: 18px;
+  }
+
+
+  #inicio img {
+
+    width: 170px;
+    height: 170px;
+  }
+
+
+  #inicio h1 {
+
+    font-size: 36px !important;
+    letter-spacing: 0.5px;
+  }
+
+
+  img.mascota {
+
+    width: 56px;
+  }
+
+
+  .boton-tema {
+
+    top: 15px;
+    right: 15px;
+  }
+
+
+  .boton {
+
+    max-width: 100%;
+  }
+}
+
+
+/* =========================================
+   REDUCIR ANIMACIONES
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  body,
+  .caja-cv,
+  .boton,
+  .boton-contacto,
+  .boton-tema,
+  .logo,
+  img.mascota {
+
+    transition: none;
+  }
+}
